@@ -70,3 +70,37 @@ and bottom left to left).
 
 Now, in our brute force from part one, apart from looking at the corners of the
 hypothetical squares, we also look at the corners for all possible skews.
+
+### Part Two (fast)
+
+**Complexity:** O(n²+T²) for an n×n map with T trees.
+
+Following the sparsity idea from Part One, we can get a much better
+solution. When we parse the map, instead of storing it in memory, we store the
+coordinates in two data structures: a vector (we will iterate over this) and a
+hash set (`unordered_set`), which will give us an O(1) way to check for presence.
+
+Now, we iterate over every pair of trees. We treat each pair as a
+potential edge of a square. Subtracting the coordinates we get the vector that
+defines this edge, and by applying the perpendicular vector to both of our
+trees we get the coordinates of the corners of the square this side would
+belong to. If there is a tree in those coordinates, we have a square.
+
+To avoid double counting, we only iterate over edges facing from top right to
+bottom left. A drawing illustrates the process on every pair:
+
+```
+Calculate the edge (A->B)   Perpendicular (-Δc, +Δr)      Check the corners
+  Δr = +2, Δc = -1          = (+1, +2) from A and B       with the hash set
+
+      0 1 2 3 4                   0 1 2 3 4                    0 1 2 3 4
+    0 . . A . .                 0 . . A . .                  0 . . A . .
+    1 . . | . .                 1 . . | . ?                  1 . . . . #
+    2 . B-+ . .                 2 . B-+ . .                  2 . B . . .
+    3 . . . . .                 3 . . . ? .                  3 . . . # .
+    4 . . . . .                 4 . . . . .                  4 . . . . .
+```
+
+The new approach is much better even in this reduced size. Runtime goes from
+77.7ms to 19.4ms (4x faster). Memory usage stays around the same: we don't
+store the full map but we store the trees in two separate STL containers.
