@@ -1,0 +1,21 @@
+# Day folders: only track sources and READMEs. This ignores the puzzle
+# inputs (AoC asks not to share them) and every compiled binary.
+/d*/*
+!/d*/*.cpp
+!/d*/*.h
+!/d*/README.md
+
+# Build artifacts anywhere else
+a.out
+*.o
+
+# perf / profiling output
+perf.data
+perf.data.old
+gmon.out
+
+# Editor / OS clutter
+.vscode/
+.idea/
+*.swp
+.DS_Store
