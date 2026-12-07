@@ -104,3 +104,7 @@ Calculate the edge (A->B)   Perpendicular (-Δc, +Δr)      Check the corners
 The new approach is much better even in this reduced size. Runtime goes from
 77.7ms to 19.4ms (4x faster). Memory usage stays around the same: we don't
 store the full map but we store the trees in two separate STL containers.
+
+
+P.S.: This can get twice as fast (down to 10.6ms on my machine) by using a
+normal array instead of a HashSet. With basically the same memory usage.

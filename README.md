@@ -43,13 +43,17 @@ make            # build
 make clean      # remove the binaries
 ```
 
+A benchmarking script can be run to test the solutions. `make bench` does the
+full process.
+
 ## AI usage
 
 No AI is used to solve the puzzles, not even for consulting. Once a puzzle is
 solved to the best of my abilities, I do use AI to point out mistakes or better
 practices I can use in future solutions.
 
-AI also helps me port the puzzle statements to the READMEs.
+AI also helps me port the puzzle statements to the READMEs, and it built the
+benchmarking script.
 
 ## TODO
 
