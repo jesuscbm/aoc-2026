@@ -47,7 +47,8 @@ the one named `X`.
 For the first part, I parsed all lines into `Position` objects, which contain
 the information we learn. I assumed every tag had just one condition, and that
 following those conditions would get the result (if A depends on B, try to
-find B; if B depends on C, try to find C...).
+find B; if B depends on C, try to find C...). Tags are also converted into
+`uint64_t` for better hashing and to avoid dealing with strings.
 
 Doing DFS, it worked for the initial condition "SHOVEL".
 
@@ -64,15 +65,20 @@ Originally I started trying to improve upon the solution to Part One. After
 realizing it couldn't work, I tried a backwards BFS: starting from the tags
 whose position I know, iterating over the relative positions that mention this
 known tag to learn those too. However, this approach doesn't work because
-knowing some tags can require combining knowledge from two known tags, not just
-one.
-The state machine was getting too complex and the code was almost unreadable.
+the input appears to contain arbitrarily complicated cycles. The state machine
+was getting too complex and the code was almost unreadable.
 
-Finally, I changed the approach. Every line can be understood as an equation:
+Finally, I changed the approach. As is usual in AoC problems, sometimes this is
+just a system of equations. Every line can be understood as an equation:
 
 - `X is at 123,456` -> `X = (123,456)`
 - `Y is -2,+8 from X` -> `Y - X = (-2,8)`
 - `Z is between X and Y` -> `2Z - X - Y = (0,0)`
 
-We can then use Eigen (a linear algebra C++ library) to solve this system. As
-solving these systems is ~O(N³), that is our complexity.
+We can then use Eigen (a linear algebra C++ library) to solve this system. We
+build a L x N (L = number of lines) spare matrix with our coefficiens, and
+a L x 2 vector with the scalar results. Now we can use Eigen's QR solver to
+solve the system Ax=b. Finally, once we have x, we care about the value of x
+that matches X's column.
+
+As solving these systems is ~O(N³), that is our complexity. 
