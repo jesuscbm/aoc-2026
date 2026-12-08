@@ -68,7 +68,7 @@ known tag to learn those too. However, this approach doesn't work because
 the input appears to contain arbitrarily complicated cycles. The state machine
 was getting too complex and the code was almost unreadable.
 
-Finally, I changed the approach. As is usual in AoC problems, sometimes this is
+Finally, I changed the approach. As is usual in AoC problems, this is
 just a system of equations. Every line can be understood as an equation:
 
 - `X is at 123,456` -> `X = (123,456)`
@@ -76,9 +76,18 @@ just a system of equations. Every line can be understood as an equation:
 - `Z is between X and Y` -> `2Z - X - Y = (0,0)`
 
 We can then use Eigen (a linear algebra C++ library) to solve this system. We
-build a L x N (L = number of lines) spare matrix with our coefficiens, and
-a L x 2 vector with the scalar results. Now we can use Eigen's QR solver to
+build an L x N (L = number of lines) sparse matrix with our coefficients, and
+an L x 2 matrix with the scalar results. Now we can use Eigen's QR solver to
 solve the system Ax=b. Finally, once we have x, we care about the value of x
 that matches X's column.
 
 As solving these systems is ~O(N³), that is our complexity. 
+
+### Part Two (Fast)
+
+**Complexity:** O(N³) for N labels.
+
+The idea is the same, but after a while I decided using Eigen was cheating, so
+I implemented my own Gaussian elimination over fixed-size arrays. This is
+asymptotically worse than Eigen's sparse QR, but for this small size it is much
+faster. The average runtime decreases from 146ms to 20ms (7.3x faster).

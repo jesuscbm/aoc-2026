@@ -54,7 +54,3 @@ practices I can use in future solutions.
 
 AI also helps me port the puzzle statements to the READMEs, and it built the
 benchmarking script.
-
-## TODO
-
-- [ ] Faster approach for day 7 (prune before anything).
