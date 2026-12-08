@@ -57,4 +57,4 @@ benchmarking script.
 
 ## TODO
 
-- [ ] Faster approach for day 3
+- [ ] Faster approach for day 7 (prune before anything).
